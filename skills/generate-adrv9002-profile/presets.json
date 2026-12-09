@@ -1,0 +1,410 @@
+{
+  "lte_20_lvds2": {
+    "description": "LTE 20 MHz: 30.72 MSPS, 18 MHz BW, LVDS 2-lane DDR short-strobe, TDD, 38.4 MHz devclk (the documented reference config)",
+    "source": "libadrv9002-iio examples.html ('same as ref_profile.json'); matches pyadi-iio examples/adrv9002_profiles/lte_20_lvds_api_68_13_7.json rates; generated OK with libadrv9002-iio 0.3.0 (API 68.16.2 wheel) on 2026-10-12: 32768-byte stream",
+    "config": {
+      "radio_cfg": {
+        "adc_rate_mode": 3,
+        "fdd": false,
+        "lvds": true,
+        "ssi_lanes": 2,
+        "ddr": true,
+        "short_strobe": true,
+        "rx_config": [
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 18000000,
+            "channel_bandwidth_hz": 18000000,
+            "sample_rate_hz": 30720000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          },
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 18000000,
+            "channel_bandwidth_hz": 18000000,
+            "sample_rate_hz": 30720000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          }
+        ],
+        "tx_config": [
+          {
+            "enabled": true,
+            "sample_rate_hz": 30720000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 18000000,
+            "orx_enabled": true,
+            "elb_type": 2
+          },
+          {
+            "enabled": true,
+            "sample_rate_hz": 30720000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 18000000,
+            "orx_enabled": true,
+            "elb_type": 2
+          }
+        ]
+      },
+      "clk_cfg": {
+        "device_clock_frequency_khz": 38400,
+        "clock_pll_high_performance_enable": true,
+        "clock_pll_power_mode": 2,
+        "processor_clock_divider": 1
+      }
+    }
+  },
+  "lte_40_lvds2": {
+    "description": "LTE 40 MHz: 61.44 MSPS, 38 MHz BW, LVDS 2-lane DDR, TDD",
+    "source": "rates/BW from pyadi-iio examples/adrv9002_profiles/lte_40_lvds_api_68_13_7.json (TES-generated); SSI/clock settings as lte_20_lvds2; generated OK with libadrv9002-iio 0.3.0 (API 68.16.2 wheel) on 2026-10-12: 32768-byte stream",
+    "config": {
+      "radio_cfg": {
+        "adc_rate_mode": 3,
+        "fdd": false,
+        "lvds": true,
+        "ssi_lanes": 2,
+        "ddr": true,
+        "short_strobe": true,
+        "rx_config": [
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 38000000,
+            "channel_bandwidth_hz": 38000000,
+            "sample_rate_hz": 61440000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          },
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 38000000,
+            "channel_bandwidth_hz": 38000000,
+            "sample_rate_hz": 61440000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          }
+        ],
+        "tx_config": [
+          {
+            "enabled": true,
+            "sample_rate_hz": 61440000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 38000000,
+            "orx_enabled": true,
+            "elb_type": 2
+          },
+          {
+            "enabled": true,
+            "sample_rate_hz": 61440000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 38000000,
+            "orx_enabled": true,
+            "elb_type": 2
+          }
+        ]
+      },
+      "clk_cfg": {
+        "device_clock_frequency_khz": 38400,
+        "clock_pll_high_performance_enable": true,
+        "clock_pll_power_mode": 2,
+        "processor_clock_divider": 1
+      }
+    }
+  },
+  "lte_10_lvds2": {
+    "description": "LTE 10 MHz: 15.36 MSPS, 9 MHz BW, LVDS 2-lane DDR, TDD",
+    "source": "rates/BW from pyadi-iio examples/adrv9002_profiles/lte_10_lvds_nco_api_68_13_7.json (TES-generated; NCO left off here); SSI/clock settings as lte_20_lvds2; generated OK with libadrv9002-iio 0.3.0 (API 68.16.2 wheel) on 2026-10-12: 32768-byte stream",
+    "config": {
+      "radio_cfg": {
+        "adc_rate_mode": 3,
+        "fdd": false,
+        "lvds": true,
+        "ssi_lanes": 2,
+        "ddr": true,
+        "short_strobe": true,
+        "rx_config": [
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 9000000,
+            "channel_bandwidth_hz": 9000000,
+            "sample_rate_hz": 15360000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          },
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 9000000,
+            "channel_bandwidth_hz": 9000000,
+            "sample_rate_hz": 15360000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          }
+        ],
+        "tx_config": [
+          {
+            "enabled": true,
+            "sample_rate_hz": 15360000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 9000000,
+            "orx_enabled": true,
+            "elb_type": 2
+          },
+          {
+            "enabled": true,
+            "sample_rate_hz": 15360000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 9000000,
+            "orx_enabled": true,
+            "elb_type": 2
+          }
+        ]
+      },
+      "clk_cfg": {
+        "device_clock_frequency_khz": 38400,
+        "clock_pll_high_performance_enable": true,
+        "clock_pll_power_mode": 2,
+        "processor_clock_divider": 1
+      }
+    }
+  },
+  "lte_5_lvds2": {
+    "description": "LTE 5 MHz: 7.68 MSPS, 4.5 MHz BW, LVDS 2-lane DDR, TDD",
+    "source": "rates/BW from pyadi-iio examples/adrv9002_profiles/lte_5_cmos_api_68_13_7.json (TES-generated), interface switched to LVDS as lte_20_lvds2; generated OK with libadrv9002-iio 0.3.0 (API 68.16.2 wheel) on 2026-10-12: 32768-byte stream",
+    "config": {
+      "radio_cfg": {
+        "adc_rate_mode": 3,
+        "fdd": false,
+        "lvds": true,
+        "ssi_lanes": 2,
+        "ddr": true,
+        "short_strobe": true,
+        "rx_config": [
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 4500000,
+            "channel_bandwidth_hz": 4500000,
+            "sample_rate_hz": 7680000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          },
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 4500000,
+            "channel_bandwidth_hz": 4500000,
+            "sample_rate_hz": 7680000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          }
+        ],
+        "tx_config": [
+          {
+            "enabled": true,
+            "sample_rate_hz": 7680000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 4500000,
+            "orx_enabled": true,
+            "elb_type": 2
+          },
+          {
+            "enabled": true,
+            "sample_rate_hz": 7680000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 4500000,
+            "orx_enabled": true,
+            "elb_type": 2
+          }
+        ]
+      },
+      "clk_cfg": {
+        "device_clock_frequency_khz": 38400,
+        "clock_pll_high_performance_enable": true,
+        "clock_pll_power_mode": 2,
+        "processor_clock_divider": 1
+      }
+    }
+  },
+  "lte_5_cmos4": {
+    "description": "LTE 5 MHz: 7.68 MSPS, 4.5 MHz BW, CMOS 4-lane SDR, TDD (for CMOS-interface HDL builds)",
+    "source": "rates/BW and CMOS/SDR from pyadi-iio examples/adrv9002_profiles/lte_5_cmos_api_68_13_7.json (TES-generated); generated OK with libadrv9002-iio 0.3.0 (API 68.16.2 wheel) on 2026-10-12: 32768-byte stream",
+    "config": {
+      "radio_cfg": {
+        "adc_rate_mode": 3,
+        "fdd": false,
+        "lvds": false,
+        "ssi_lanes": 4,
+        "ddr": false,
+        "short_strobe": true,
+        "rx_config": [
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 4500000,
+            "channel_bandwidth_hz": 4500000,
+            "sample_rate_hz": 7680000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          },
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 4500000,
+            "channel_bandwidth_hz": 4500000,
+            "sample_rate_hz": 7680000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          }
+        ],
+        "tx_config": [
+          {
+            "enabled": true,
+            "sample_rate_hz": 7680000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 4500000,
+            "orx_enabled": true,
+            "elb_type": 2
+          },
+          {
+            "enabled": true,
+            "sample_rate_hz": 7680000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 4500000,
+            "orx_enabled": true,
+            "elb_type": 2
+          }
+        ]
+      },
+      "clk_cfg": {
+        "device_clock_frequency_khz": 38400,
+        "clock_pll_high_performance_enable": true,
+        "clock_pll_power_mode": 2,
+        "processor_clock_divider": 1
+      }
+    }
+  },
+  "lte_1p4_lvds2": {
+    "description": "LTE 1.4 MHz: 1.92 MSPS, 1.08 MHz BW, LVDS 2-lane DDR, TDD (narrowband; Jupiter workshop uses a 1.92 MSPS profile)",
+    "source": "standard LTE 1.4 MHz channel numbers (1.92 MSPS, 1.08 MHz occupied BW), not taken from a TES file; generated OK with libadrv9002-iio 0.3.0 (API 68.16.2 wheel) on 2026-10-12: 32768-byte stream",
+    "config": {
+      "radio_cfg": {
+        "adc_rate_mode": 3,
+        "fdd": false,
+        "lvds": true,
+        "ssi_lanes": 2,
+        "ddr": true,
+        "short_strobe": true,
+        "rx_config": [
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 1080000,
+            "channel_bandwidth_hz": 1080000,
+            "sample_rate_hz": 1920000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          },
+          {
+            "enabled": true,
+            "adc_high_performance_mode": true,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "analog_filter_biquad": false,
+            "analog_filter_bandwidth_hz": 1080000,
+            "channel_bandwidth_hz": 1080000,
+            "sample_rate_hz": 1920000,
+            "nco_enable": false,
+            "nco_frequency_hz": 0,
+            "rf_port": 0
+          }
+        ],
+        "tx_config": [
+          {
+            "enabled": true,
+            "sample_rate_hz": 1920000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 1080000,
+            "orx_enabled": true,
+            "elb_type": 2
+          },
+          {
+            "enabled": true,
+            "sample_rate_hz": 1920000,
+            "frequency_offset_correction_enable": false,
+            "analog_filter_power_mode": 2,
+            "channel_bandwidth_hz": 1080000,
+            "orx_enabled": true,
+            "elb_type": 2
+          }
+        ]
+      },
+      "clk_cfg": {
+        "device_clock_frequency_khz": 38400,
+        "clock_pll_high_performance_enable": true,
+        "clock_pll_power_mode": 2,
+        "processor_clock_divider": 1
+      }
+    }
+  }
+}
