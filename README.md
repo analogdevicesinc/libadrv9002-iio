@@ -7,6 +7,20 @@ This repo hosts documentation and examples for the libadrv9002-iio library. The 
 
 The documentation for the library can be found [here](https://analogdevicesinc.github.io/libadrv9002-iio/).
 
+## Claude Code skills
+
+The [`skills/`](skills) directory contains Claude Code skills for working with ADRV9002-family
+boards (AD-JUPITER-EBZ, ZCU102, ZC706, ZedBoard):
+
+| Skill | Description |
+|---|---|
+| `generate-adrv9002-profile` | Generate a profile JSON and stream binary with the library's Python binding (replaces the TES GUI step) |
+| `load-adrv9002-profile` | Load a generated profile and stream onto a board over libiio and verify the readback |
+| `configure-adrv9002` | Set runtime parameters (LO, gain, ENSM, attenuation, NCO, tracking) through the pyadi-iio MCP server |
+
+The library wheel is downloaded only after the user accepts the library license; see the
+documentation for details.
+
 ## Licensing
 
 This repo contains two license that cover different aspects of the library:
