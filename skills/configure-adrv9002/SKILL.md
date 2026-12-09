@@ -3,7 +3,7 @@ name: configure-adrv9002
 description: Set ADRV9002-family runtime parameters (LO, gain mode and gain, ENSM, TX attenuation, NCO, tracking calibrations) through the pyadi-iio MCP after a profile is loaded
 ---
 
-# Configure ADRV9002
+# Configure ADRV9002 (ADI DataX™)
 
 Use the published pyadi-iio MCP server's generic tools (`connect_device`, `get_property`,
 `set_property`, `discover_device_capabilities`) with `device_class="adrv9002"` to set the

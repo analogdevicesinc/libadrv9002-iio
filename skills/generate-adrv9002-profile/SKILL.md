@@ -3,7 +3,7 @@ name: generate-adrv9002-profile
 description: Generate an ADRV9002/3/4/5 profile JSON and stream binary with libadrv9002-iio's Python binding, replacing the TES GUI step
 ---
 
-# Generate ADRV9002 Profile
+# Generate ADRV9002 Profile (ADI DataX™)
 
 Use ADI's [libadrv9002-iio](https://analogdevicesinc.github.io/libadrv9002-iio/library-public/)
 Python binding (`import adrv9002`) to turn radio parameters — sample rate, bandwidth, SSI
