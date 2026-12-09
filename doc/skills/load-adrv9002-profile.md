@@ -1,4 +1,4 @@
-# load-adrv9002-profile
+# load-adrv9002-profile (ADI DataX™)
 
 Loads a profile JSON and stream binary into the running `adrv9002` driver on a board over
 libiio, in the order the driver requires, and reads back what it accepted.
