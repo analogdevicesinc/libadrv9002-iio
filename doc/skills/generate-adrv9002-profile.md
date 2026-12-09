@@ -1,4 +1,4 @@
-# generate-adrv9002-profile
+# generate-adrv9002-profile (ADI DataX™)
 
 Generates the profile JSON and stream binary that the Linux `adrv9002` driver needs, from
 radio parameters, using ADI's `libadrv9002-iio` Python binding — the scripted equivalent of

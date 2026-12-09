@@ -1,4 +1,4 @@
-# configure-adrv9002
+# configure-adrv9002 (ADI DataX™)
 
 Sets the runtime parameters a profile does not fix — LO frequencies, gain control mode and
 manual gains, TX attenuation, Enable State Machine (ENSM) state, NCO offsets, tracking

@@ -1,4 +1,4 @@
-# Generate and load an ADRV9002 profile
+# Generate and load an ADRV9002 profile (ADI DataX™)
 
 Bring an AD-JUPITER-EBZ (or any ADRV9002/3/4/5 board running ADI's Linux image) to a known
 sample rate without the Windows TES GUI: generate a profile with `libadrv9002-iio`, load it,

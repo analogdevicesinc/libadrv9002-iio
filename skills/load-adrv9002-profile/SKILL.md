@@ -3,7 +3,7 @@ name: load-adrv9002-profile
 description: Load a generated ADRV9002-family profile and stream onto a board over libiio (stream_config then profile_config) and verify the readback
 ---
 
-# Load ADRV9002 Profile
+# Load ADRV9002 Profile (ADI DataX™)
 
 Push a profile JSON + stream binary (from the `generate-adrv9002-profile` skill, or from
 TES) into the running `adrv9002` driver on an AD-JUPITER-EBZ, ZCU102, ZC706 or ZedBoard, then
