@@ -71,6 +71,17 @@ Clock configuration structure.
 | `clock_pll_power_mode` | int | Clock PLL power mode |
 | `processor_clock_divider` | int | Processor clock divider (1-256, powers of 2) |
 
+### `adrv9002.fh_config`
+
+Profile-level frequency hopping configuration. Pass it as the optional second argument of `generate_profile()`; hopping is disabled when it is omitted or `enable` is false.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `enable` | bool | Enable frequency hopping in the profile |
+| `mode` | int | FH mode: 0-3 (4 = PFIR switch on API 68.16.2 and later) |
+| `min_frame_duration_us` | int | Minimum frame duration (us) |
+| `min_operating_frequency_khz` | int | Minimum operating frequency (kHz) |
+
 ### `adrv9002.adrv9002_config`
 
 Top-level configuration structure combining radio and clock settings.
@@ -82,12 +93,13 @@ Top-level configuration structure combining radio and clock settings.
 
 ## Functions
 
-### `adrv9002.generate_profile(cfg)`
+### `adrv9002.generate_profile(cfg, fh_cfg=None)`
 
 Generate a profile and stream image from configuration.
 
 **Parameters:**
 - `cfg` (`adrv9002_config`) — Fully populated configuration structure
+- `fh_cfg` (`fh_config`, optional) — Frequency hopping configuration
 
 **Returns:**
 - `tuple[bytes, bytes]` — `(profile_json, stream_image)` where:

@@ -47,7 +47,8 @@ Features not yet available:
 - Power monitoring modes
 - GPIO controls
 - AUX ADC/DAC controls
-- FPGA-specific features (Fast Frequency Hopping, TDD FPGA IP)
+- FPGA-specific features (Fast Frequency Hopping FPGA IP, TDD FPGA IP)
+- Hop table loading and runtime hop control (profile-level frequency hopping *is* supported, see [Frequency Hopping](examples.md#frequency-hopping))
 
 If you require these features, please use TES.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0
+
+### New Features
+- Profile-level frequency hopping (FH) support: new `fh_config` structure and `adrv9002_generate_profile_fh()` function (`enable`, `mode`, `min_frame_duration_us`, `min_operating_frequency_khz`), also available in the CLI configuration JSON (`fh_cfg`) and as the optional `fh_cfg` argument of Python `generate_profile()`. `adrv9002_config` and `adrv9002_generate_profile()` are unchanged, so existing callers are unaffected. FH PFIR-switch mode (4) is available on API 68.16.2 and later.
+
+
 ## v0.4.0
 
 ### New Features

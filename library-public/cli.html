@@ -6,17 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta content="The adrv9002-iio-cli command-line tool lets you generate ADRV9002 profiles and stream images directly from a JSON configuration file, without writing any code. This is useful for scripting, CI/CD pipelines, and quick testing of configuration changes." name="description" />
 
-    <title>Command Line Tool &#8212; libadrv9002-iio v0.4.0</title>
+    <title>Command Line Tool &#8212; libadrv9002-iio v0.5.0</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=a3ee7af8" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=ee5f9556" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/tabs.js?v=3ee01567"></script>
-    <script src="_static/design-tabs.js?v=f930bc37"></script>
-    <script async="async" src="_static/app.umd.js?v=048c1170"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script async="async" src="_static/app.umd.js?v=caf7608a"></script>
     <script src="_static/js/licensing.js?v=5b6de748"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -237,6 +237,12 @@ adrv9002-iio-cli<span class="w"> </span>-c<span class="w"> </span>config.json<sp
 <span class="w">    </span><span class="nt">"device_clock_frequency_khz"</span><span class="p">:</span><span class="w"> </span><span class="mi">38400</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"clock_pll_high_performance_enable"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"processor_clock_divider"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"fh_cfg"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"min_frame_duration_us"</span><span class="p">:</span><span class="w"> </span><span class="mi">30000</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"min_operating_frequency_khz"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>

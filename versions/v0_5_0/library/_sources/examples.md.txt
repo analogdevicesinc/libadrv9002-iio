@@ -1,0 +1,96 @@
+# Examples
+
+This page provides working examples showing how to generate ADRV9002 profiles using the library. Each example creates a complete 2Rx/2Tx LTE 10 MHz configuration — a common starting point that you can modify for your application.
+
+The general workflow is:
+1. Create configuration structures for RX channels, TX channels, radio settings, and clocks
+2. Call `generate_profile()` to produce the profile JSON and stream binary
+3. Write the outputs to files or load them directly onto hardware
+
+## C Example
+
+A complete C example that configures a 2Rx/2Tx LTE 10 MHz profile:
+
+```{literalinclude} _static/example.c
+:language: c
+```
+
+### Compiling
+
+```bash
+gcc -o gen_profile example.c -ladrv9002-iio -ladrv9001-profile-gen -ladrv9001-stream-gen -ladrv9001-filter-designer
+```
+
+## Python Example
+
+The same configuration using the Python bindings:
+
+```{literalinclude} _static/example.py
+:language: python
+```
+
+## Loading Profiles to Hardware (IIO)
+
+If built with IIO support, you can generate and load a profile in one call:
+
+```python
+import adrv9002
+
+cfg = adrv9002.adrv9002_config()
+# ... configure cfg ...
+
+# Generate and load directly to hardware
+adrv9002.generate_load_profile_iio(cfg, "ip:192.168.2.1")
+```
+
+## Configuration Reference
+
+### Radio Modes
+
+| `adc_rate_mode` | Description |
+|-----------------|-------------|
+| 0 | Low Power |
+| 1 | Medium Performance |
+| 2 | High Performance |
+| 3 | Ultra High Performance |
+
+### Interface Options
+
+| Parameter | Values | Description |
+|-----------|--------|-------------|
+| `lvds` | True/False | LVDS (True) or CMOS (False) interface |
+| `ssi_lanes` | 1, 2, 4 | Number of SSI data lanes |
+| `ddr` | True/False | Double data rate |
+| `short_strobe` | True/False | Short strobe mode |
+| `fdd` | True/False | Frequency Division Duplex mode |
+
+### Frequency Hopping
+
+Pass an `fh_config` to `adrv9002_generate_profile_fh()` (C), `adrv9002.generate_profile(cfg, fh_cfg)` (Python) or add an `fh_cfg` object to the CLI configuration JSON to generate a profile with frequency hopping enabled. `adrv9002_config` itself is unchanged, and `adrv9002_generate_profile()` always produces a profile with hopping disabled.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `enable` | bool | Enable frequency hopping in the generated profile (default: disabled) |
+| `mode` | int | 0 = LO mux, hop table processed before hopping; 1 = LO mux, real-time processing; 2 = LO retune, real-time processing; 3 = LO retune, dual hop (independent Ch1/Ch2 hop signals); 4 = LO retune, PFIR switch (API 68.16.2 and later only) |
+| `min_frame_duration_us` | int | Minimum frame duration in microseconds (e.g. 30000) |
+| `min_operating_frequency_khz` | int | Minimum operating frequency in kHz (e.g. 1000) |
+
+Frequency hopping requirements (checked during generation, an error is returned if not met): internal LOs only, I/Q Tx signal type, processor clock divider of 1, and for two-channel operation either dual-hop mode or diversity. Only the *profile* is affected; hop tables and runtime hop control are not part of the profile.
+
+```c
+adrv9002_config cfg;
+/* ... fill radio_cfg and clk_cfg ... */
+fh_config fh = { .enable = true, .mode = 2,
+                 .min_frame_duration_us = 30000,
+                 .min_operating_frequency_khz = 1000 };
+int ret = adrv9002_generate_profile_fh(&cfg, &fh, &profile, &profile_size,
+                                       &stream, &stream_size);
+```
+
+### Clock Configuration
+
+| Parameter | Description |
+|-----------|-------------|
+| `device_clock_frequency_khz` | Device clock input (kHz) |
+| `clock_pll_high_performance_enable` | PLL high-perf mode |
+| `processor_clock_divider` | 1, 2, 4, 8, 16, 32, 64, 128, 256 |

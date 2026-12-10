@@ -82,6 +82,12 @@ The JSON config file mirrors the C/Python API structure:
     "device_clock_frequency_khz": 38400,
     "clock_pll_high_performance_enable": true,
     "processor_clock_divider": 1
+  },
+  "fh_cfg": {
+    "enable": false,
+    "mode": 2,
+    "min_frame_duration_us": 30000,
+    "min_operating_frequency_khz": 1000
   }
 }
 ```
