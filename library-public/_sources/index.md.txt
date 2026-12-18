@@ -42,7 +42,7 @@ confuse them:
 Specific versions of the transceiver API are supported by this library. This is currently **{{api_version}}** for this version. If you need a previous version, see [previous releases](https://github.com/analogdevicesinc/libadrv9002-iio/releases).
 
 Features not yet available:
-- DPD
+- DPD runtime configuration and control (model, LUT, coefficients; profile-level DPD validation *is* supported, see [DPD](examples.md#dpd))
 - Tracking calibrations
 - Power monitoring modes
 - GPIO controls

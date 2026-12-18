@@ -87,6 +87,35 @@ int ret = adrv9002_generate_profile_fh(&cfg, &fh, &profile, &profile_size,
                                        &stream, &stream_size);
 ```
 
+### DPD
+
+Digital predistortion needs a profile that carries the observation receiver (ORx) and an after-PA external loopback. Pass a `dpd_config` to `adrv9002_generate_profile_dpd()` (C), `adrv9002.generate_profile(cfg, dpd_cfg=...)` (Python) or add a `dpd_cfg` object to the CLI configuration JSON, and generation fails with a specific error if the configuration cannot support DPD, instead of silently producing a profile without it. The generated profile is otherwise identical. `adrv9002_generate_profile_ex()` accepts both `fh_config` and `dpd_config`.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `enable` | bool | Require DPD support in the generated profile (default: disabled) |
+
+For every enabled Tx channel the configuration must have `orx_enabled` set and `elb_type` 2 (external loopback after the PA), and the processor clock divider must be 1. Errors:
+
+| Code | Meaning |
+|------|---------|
+| 150 | A Tx channel is enabled without `orx_enabled` |
+| 151 | `elb_type` is not 2 (after PA) on an enabled Tx channel |
+| 152 | Processor clock divider is not 1 |
+| 153 | Another reason DPD is not supported (for example the duplex mode or channel usage) |
+
+```c
+adrv9002_config cfg;
+/* ... fill radio_cfg and clk_cfg: orx_enabled = true, elb_type = 2, divider 1 ... */
+dpd_config dpd = { .enable = true };
+int ret = adrv9002_generate_profile_dpd(&cfg, &dpd, &profile, &profile_size,
+                                        &stream, &stream_size);
+if (ret != 0)
+    printf("%s\n", get_message_from_error_code(ret));
+```
+
+DPD runtime settings (model, LUT size, coefficients, capture) are applied to the device by your application and are not part of the profile. The CLI rejects `dpd_cfg` when writing directly to a device; validate with a file-output run first, then load with the same configuration without `dpd_cfg`, since the profile does not change.
+
 ### Clock Configuration
 
 | Parameter | Description |

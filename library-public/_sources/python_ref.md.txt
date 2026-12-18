@@ -82,6 +82,14 @@ Profile-level frequency hopping configuration. Pass it as the optional second ar
 | `min_frame_duration_us` | int | Minimum frame duration (us) |
 | `min_operating_frequency_khz` | int | Minimum operating frequency (kHz) |
 
+### `adrv9002.dpd_config`
+
+Profile-level DPD configuration. When `enable` is set, profile generation fails (`OSError`) unless every enabled Tx channel has `orx_enabled` and `elb_type` 2 and the processor clock divider is 1.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `enable` | bool | Require DPD support in the generated profile |
+
 ### `adrv9002.adrv9002_config`
 
 Top-level configuration structure combining radio and clock settings.
@@ -93,13 +101,14 @@ Top-level configuration structure combining radio and clock settings.
 
 ## Functions
 
-### `adrv9002.generate_profile(cfg, fh_cfg=None)`
+### `adrv9002.generate_profile(cfg, fh_cfg=None, dpd_cfg=None)`
 
 Generate a profile and stream image from configuration.
 
 **Parameters:**
 - `cfg` (`adrv9002_config`) — Fully populated configuration structure
 - `fh_cfg` (`fh_config`, optional) — Frequency hopping configuration
+- `dpd_cfg` (`dpd_config`, optional) — DPD configuration
 
 **Returns:**
 - `tuple[bytes, bytes]` — `(profile_json, stream_image)` where:

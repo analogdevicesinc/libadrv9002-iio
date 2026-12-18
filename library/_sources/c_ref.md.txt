@@ -22,6 +22,9 @@ The C API provides direct access to the profile generation engine through a set 
 .. doxygenstruct:: fh_config
     :members:
 
+.. doxygenstruct:: dpd_config
+    :members:
+
 .. doxygenstruct:: adrv9002_config
     :members:
 
@@ -34,6 +37,10 @@ The C API provides direct access to the profile generation engine through a set 
 
 
 .. doxygenfunction:: adrv9002_generate_profile_fh
+
+.. doxygenfunction:: adrv9002_generate_profile_dpd
+
+.. doxygenfunction:: adrv9002_generate_profile_ex
 
 .. doxygenfunction:: adrv9002_generate_load_profile_iio
 

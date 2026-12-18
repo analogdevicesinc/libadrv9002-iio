@@ -88,6 +88,9 @@ The JSON config file mirrors the C/Python API structure:
     "mode": 2,
     "min_frame_duration_us": 30000,
     "min_operating_frequency_khz": 1000
+  },
+  "dpd_cfg": {
+    "enable": false
   }
 }
 ```

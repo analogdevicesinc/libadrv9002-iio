@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.6.0
+
+### New Features
+- Profile-level DPD enablement: new `dpd_config` structure with `adrv9002_generate_profile_dpd()` and `adrv9002_generate_profile_ex()` (combines frequency hopping and DPD), the CLI `dpd_cfg` configuration object, and the optional `dpd_cfg` argument of Python `generate_profile()`. Generation fails with a specific error (codes 150-153) if the configuration cannot support DPD (ORx, after-PA external loopback, processor clock divider 1). The generated profile itself is unchanged. `adrv9002_config` is unchanged.
+
+### Improvements
+- Added error messages for the frequency hopping error codes (148, 149), which previously reported a generic message.
+- Added hardware tests for profile-level DPD (ADRV9002 + ZCU102): generation, rejection of incapable configurations, profile load and device-side DPD/ORx controls.
+
 ## v0.5.0
 
 ### New Features

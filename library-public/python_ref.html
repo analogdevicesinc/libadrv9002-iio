@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta content="The Python bindings provide a high-level interface to the libadrv9002-iio profile generator. Configuration is done through structured objects that mirror the underlying C API, and profile generation is a single function call that returns the profile JSON and stream binary as byte strings." name="description" />
 
-    <title>Python API Reference &#8212; libadrv9002-iio v0.5.0</title>
+    <title>Python API Reference &#8212; libadrv9002-iio v0.6.0</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=ee5f9556" />
+    <link rel="stylesheet" type="text/css" href="_static/app.min.css?v=081d7bdb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
@@ -16,7 +16,7 @@
     <script src="_static/copybutton.js?v=f281be69"></script>
     <script src="_static/tabs.js?v=3ee01567"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
-    <script async="async" src="_static/app.umd.js?v=caf7608a"></script>
+    <script async="async" src="_static/app.umd.js?v=6d6e615b"></script>
     <script src="_static/js/licensing.js?v=5b6de748"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -108,11 +108,12 @@
 <li><a class="reference internal" href="#adrv9002-radio-config"><code class="docutils literal notranslate"><span class="pre">adrv9002.radio_config</span></code></a></li>
 <li><a class="reference internal" href="#adrv9002-clock-config"><code class="docutils literal notranslate"><span class="pre">adrv9002.clock_config</span></code></a></li>
 <li><a class="reference internal" href="#adrv9002-fh-config"><code class="docutils literal notranslate"><span class="pre">adrv9002.fh_config</span></code></a></li>
+<li><a class="reference internal" href="#adrv9002-dpd-config"><code class="docutils literal notranslate"><span class="pre">adrv9002.dpd_config</span></code></a></li>
 <li><a class="reference internal" href="#adrv9002-adrv9002-config"><code class="docutils literal notranslate"><span class="pre">adrv9002.adrv9002_config</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#functions">Functions</a><ul>
-<li><a class="reference internal" href="#adrv9002-generate-profile-cfg-fh-cfg-none"><code class="docutils literal notranslate"><span class="pre">adrv9002.generate_profile(cfg,</span> <span class="pre">fh_cfg=None)</span></code></a></li>
+<li><a class="reference internal" href="#adrv9002-generate-profile-cfg-fh-cfg-none-dpd-cfg-none"><code class="docutils literal notranslate"><span class="pre">adrv9002.generate_profile(cfg,</span> <span class="pre">fh_cfg=None,</span> <span class="pre">dpd_cfg=None)</span></code></a></li>
 <li><a class="reference internal" href="#adrv9002-generate-load-profile-iio-cfg-uri"><code class="docutils literal notranslate"><span class="pre">adrv9002.generate_load_profile_iio(cfg,</span> <span class="pre">uri)</span></code></a></li>
 </ul>
 </li>
@@ -402,6 +403,26 @@ Content on this topic
 </table>
 </div>
 </section>
+<section id="adrv9002-dpd-config">
+<h3><code class="docutils literal notranslate"><span class="pre">adrv9002.dpd_config</span></code><a class="headerlink" href="#adrv9002-dpd-config" title="Link to this heading"></a></h3>
+<p>Profile-level DPD configuration. When <code class="docutils literal notranslate"><span class="pre">enable</span></code> is set, profile generation fails (<code class="docutils literal notranslate"><span class="pre">OSError</span></code>) unless every enabled Tx channel has <code class="docutils literal notranslate"><span class="pre">orx_enabled</span></code> and <code class="docutils literal notranslate"><span class="pre">elb_type</span></code> 2 and the processor clock divider is 1.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable</span></code></p></td>
+<td><p>bool</p></td>
+<td><p>Require DPD support in the generated profile</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
 <section id="adrv9002-adrv9002-config">
 <h3><code class="docutils literal notranslate"><span class="pre">adrv9002.adrv9002_config</span></code><a class="headerlink" href="#adrv9002-adrv9002-config" title="Link to this heading"></a></h3>
 <p>Top-level configuration structure combining radio and clock settings.</p>
@@ -429,13 +450,14 @@ Content on this topic
 </section>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
-<section id="adrv9002-generate-profile-cfg-fh-cfg-none">
-<h3><code class="docutils literal notranslate"><span class="pre">adrv9002.generate_profile(cfg,</span> <span class="pre">fh_cfg=None)</span></code><a class="headerlink" href="#adrv9002-generate-profile-cfg-fh-cfg-none" title="Link to this heading"></a></h3>
+<section id="adrv9002-generate-profile-cfg-fh-cfg-none-dpd-cfg-none">
+<h3><code class="docutils literal notranslate"><span class="pre">adrv9002.generate_profile(cfg,</span> <span class="pre">fh_cfg=None,</span> <span class="pre">dpd_cfg=None)</span></code><a class="headerlink" href="#adrv9002-generate-profile-cfg-fh-cfg-none-dpd-cfg-none" title="Link to this heading"></a></h3>
 <p>Generate a profile and stream image from configuration.</p>
 <p><strong>Parameters:</strong></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">cfg</span></code> (<code class="docutils literal notranslate"><span class="pre">adrv9002_config</span></code>) — Fully populated configuration structure</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">fh_cfg</span></code> (<code class="docutils literal notranslate"><span class="pre">fh_config</span></code>, optional) — Frequency hopping configuration</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dpd_cfg</span></code> (<code class="docutils literal notranslate"><span class="pre">dpd_config</span></code>, optional) — DPD configuration</p></li>
 </ul>
 <p><strong>Returns:</strong></p>
 <ul class="simple">

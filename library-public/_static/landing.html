@@ -192,7 +192,7 @@
 <div class="hero">
   <h1>libadrv9002-iio</h1>
   <p class="subtitle">Profile generation library for the ADRV9002/3/4 family of RF transceivers</p>
-  <span class="badge">Latest: v0.5.0</span>
+  <span class="badge">Latest: v0.6.0</span>
 </div>
 
 <div class="container">
@@ -207,8 +207,26 @@
 
     <div class="release-card latest">
       <div class="release-header">
-        <a class="release-version" href="library-public/index.html" style="text-decoration: none;">v0.5.0</a>
+        <a class="release-version" href="library-public/index.html" style="text-decoration: none;">v0.6.0</a>
         <span class="release-tag">Latest</span>
+      </div>
+      <p class="release-description">
+        Adds profile-level DPD enablement: request it with the new
+        <code>adrv9002_generate_profile_dpd()</code> C function, the CLI <code>dpd_cfg</code>
+        configuration object, or the optional <code>dpd_cfg</code> argument of Python
+        <code>generate_profile()</code>. Generation fails with a specific error if the
+        configuration cannot support DPD. Existing callers and configurations are unaffected.
+      </p>
+      <ul class="api-list">
+        <li><a href="library-public/downloads.html#api-v68-20-12">v68.20.12</a></li>
+        <li><a href="library-public/downloads.html#api-v68-16-2-also-v68-13-7-v68-14-10">v68.16.2 (also v68.13.7, v68.14.10)</a></li>
+        <li><a href="library-public/downloads.html#api-v68-10-1">v68.10.1</a></li>
+      </ul>
+    </div>
+
+    <div class="release-card">
+      <div class="release-header">
+        <a class="release-version" href="versions/v0_5_0/library-public/index.html" style="text-decoration: none;">v0.5.0</a>
       </div>
       <p class="release-description">
         Adds profile-level frequency hopping (FH): enable it with the new
@@ -217,9 +235,9 @@
         <code>generate_profile()</code>. Existing callers and configurations are unaffected.
       </p>
       <ul class="api-list">
-        <li><a href="library-public/downloads.html#api-v68-20-12">v68.20.12</a></li>
-        <li><a href="library-public/downloads.html#api-v68-16-2-also-v68-13-7-v68-14-10">v68.16.2 (also v68.13.7, v68.14.10)</a></li>
-        <li><a href="library-public/downloads.html#api-v68-10-1">v68.10.1</a></li>
+        <li><a href="versions/v0_5_0/library-public/downloads.html#api-v68-20-12">v68.20.12</a></li>
+        <li><a href="versions/v0_5_0/library-public/downloads.html#api-v68-16-2-also-v68-13-7-v68-14-10">v68.16.2 (also v68.13.7, v68.14.10)</a></li>
+        <li><a href="versions/v0_5_0/library-public/downloads.html#api-v68-10-1">v68.10.1</a></li>
       </ul>
     </div>
 
